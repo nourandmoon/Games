@@ -1,1 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسرار ال التعريف: اللام الشمسية والقميرية - الأستاذ محمد دعبوس</title>
+    
+    <script>window.yaContextCb=window.yaContextCb||[]</script>
+    <script src="https://yandex.ru/ads/system/context.js" async></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0097e6; /* أزرق ملكي مبهج */
+            --secondary-color: #44bd32; /* أخضر ناضج */
+            --accent-color: #fbc531; /* أصفر ذهبي */
+            --text-color: #2f3640;
+            --bg-color: #f5f6fa;
+            --highlight-sun: #e84118; /* لون مميز للشمسية (أحمر ناري) */
+            --highlight-moon: #8c7ae6; /* لون مميز للقمرية (بنفسجي هادئ) */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Readex Pro', 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* توقيع المركز والأستاذ ثابت في الأعلى */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #00a8ff);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        header h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* نظام السلايدات */
+        .slide-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 4px solid var(--secondary-color);
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            min-height: 450px;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary-color);
+            font-size: 2.1rem;
+            margin-bottom: 15px;
+        }
+
+        p.description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .secret-box {
+            background: #fff2cc;
+            border-right: 6px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            margin: 15px 0;
+            text-align: right;
+            width: 100%;
+        }
+
+        /* بطاقات الكلمات المتقدمة للقراءة */
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .word-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2d3436;
+            border-bottom: 5px solid #dfe6e9;
+            transition: 0.3s;
+        }
+        
+        .word-card:hover {
+            transform: scale(1.03);
+            background: #f1f2f6;
+        }
+
+        /* تلوين الحروف والشدة */
+        .sun-text {
+            color: var(--highlight-sun);
+        }
+        .moon-text {
+            color: var(--highlight-moon);
+        }
+        .shadda {
+            color: #e84118;
+            font-size: 1.8rem;
+        }
+
+        /* أزرار التحكم السفلية */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        button {
+            font-family: 'Readex Pro', sans-serif;
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn-next {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-prev {
+            background-color: #b2bec3;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1);
+        }
+
+        button:disabled {
+            background-color: #dfe6e9;
+            color: #b2bec3;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* لوحة نقاط اللعبة */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            background: #dff9fb;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .score-box {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #dfe6e9;
+            padding: 15px;
+            font-size: 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .option-btn:hover {
+            background: #fbfbfb;
+            border-color: var(--primary-color);
+        }
+
+        .result-box {
+            font-size: 1.6rem;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* تنسيق حاوية الإعلانات السفلية */
+        .ad-container {
+            max-width: 850px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌟 أسرار الـ التعريف: تحدي اللام الشمسية واللام القمرية 🌟</h1>
+        <p>إعداد الأستاذ المطور: <strong>محمد دعبوس</strong> | مركز: <strong>نور و القمر</strong></p>
+    </header>
+
+    <div class="slide-container">
+        
+        <div class="slide active" id="slide-1">
+            <h2>مرحباً بقرّاء مركز نور والقمر المبدعين 📚</h2>
+            <p class="description">أنت الآن في مستوى متقدم، وتستطيع القراءة بطلاقة!<br>اليوم سنكتشف السر البصري الذكي الذي يفرق بين <strong>اللام الشمسية</strong> و<strong>اللام القمرية</strong> بمجرد النظر إلى الكلمة دون الحاجة لحفظ الحروف!</p>
+            <div style="font-size: 5rem; margin: 20px;">☀️ 🆚 🌙</div>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h2>اللام الشمسية (تُكتب ولا تُنطق) ☀️</h2>
+            <p class="description">اللام الشمسية تختفي أثناء النطق، ولكنها تترك خلفها علامة قوية جداً:</p>
+            <div class="secret-box">
+                💡 <strong>السر البصري:</strong> الحرف الذي يأتي بعد اللام الشمسية مباشرة <strong>يجب أن يكون فوقه شَدَّة ( ّ )!</strong> إذا رأيت الشدة، فاعلم أنها لام شمسية فوراً.
+            </div>
+            <p style="font-weight: bold; margin-top: 10px;">هيا نقرأ الكلمات ونلاحظ الشدة الحمراء:</p>
+            <div class="word-grid">
+                <div class="word-card">ال<span class="sun-text">شَّ</span>مْس</div>
+                <div class="word-card">ال<span class="sun-text">طَّ</span>بِيب</div>
+                <div class="word-card">ال<span class="sun-text">رَّ</span>جُل</div>
+                <div class="word-card">ال<span class="sun-text">ثَّ</span>ـوْب</div>
+                <div class="word-card">ال<span class="sun-text">دَّ</span>فْتَر</div>
+                <div class="word-card">ال<span class="sun-text">صَّ</span>بَاح</div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>مخزن القراءة: تدرب على اللام الشمسية 🔍</h2>
+            <p class="description">اقرأ الكلمات التالية بصوت مرتفع مع إسقاط اللام في النطق وضغط الحرف المشدد:</p>
+            <div class="word-grid">
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">تُّ</span>فَّاح</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">ذَّ</span>هَب</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">زَّ</span>هْرَة</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">سَّ</span>مَاء</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">ضَّ</span>بْـع</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">ظَّ</span>رْف</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">لَّ</span>يْل</div>
+                <div class="word-card" style="background:#fff5f5;">ال<span class="sun-text">نُّ</span>جُوم</div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <h2>اللام القمرية (تُكتب وتُنطق) 🌙</h2>
+            <p class="description">اللام القمرية لام مظفرة وقوية، ننطقها بوضوح ولساننا يرتفع للأعلى:</p>
+            <div class="secret-box" style="border-right-color: var(--highlight-moon); background: #f3f0ff;">
+                💡 <strong>السر البصري:</strong> اللام القمرية يكون <strong>فوقها سكون ( ْ ) دائماً</strong>، والحرف الذي بعدها يكون مسكيناً <strong>لا توجد فوقه شَدَّة أبداً!</strong>
+            </div>
+            <p style="font-weight: bold; margin-top: 10px;">هيا نقرأ الكلمات ونلاحظ هدوء الحروف بعد اللام:</p>
+            <div class="word-grid">
+                <div class="word-card">الْ<span class="moon-text">قَ</span>مَر</div>
+                <div class="word-card">الْ<span class="moon-text">...بَ</span>اب</div>
+                <div class="word-card">الْ<span class="moon-text">وَ</span>لَد</div>
+                <div class="word-card">الْ<span class="moon-text">جَ</span>دِيد</div>
+                <div class="word-card">الْ<span class="moon-text">مَ</span>دْرَسَة</div>
+                <div class="word-card">الْ<span class="moon-text">عَ</span>يْن</div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-5">
+            <h2>مخزن القراءة: تدرب على اللام القمرية 🔍</h2>
+            <p class="description">اقرأ الكلمات التالية بصوت واضح محققاً نطق اللام الساكنة المظهرة:</p>
+            <div class="word-grid">
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">أَ</span>سَد</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">حِ</span>صَان</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">خِ</span>يَار</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">فَ</span>رَاشَة</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">كَ</span>أْس</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">يَ</span>د</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">هـ</span>دْهُد</div>
+                <div class="word-card" style="background:#f0fff4;">الْ<span class="moon-text">غَ</span>زَال</div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-6">
+            <h2>🎮 حان وقت تحدي الفرسان المتقدم!</h2>
+            <p class="description">الآن بعد أن تدربتم على قراءة الكلمات ورصدتم **مكان الشدة السحرية**، يسر الأستاذ <strong>محمد دعبوس</strong> إطلاق تحدي الـ 40 سؤالاً الكبرى! هل ستحصلون على العلامة الكاملة؟</p>
+            <button class="btn-next" onclick="startQuiz()" style="font-size: 1.5rem; padding: 15px 40px;">بدء تحدي الـ 40 سؤالاً 🚀</button>
+        </div>
+
+        <div class="slide" id="slide-quiz">
+            <div class="quiz-header">
+                <span id="question-number">السؤال: 1 / 40</span>
+                <span class="score-box" id="score-display">النقاط: 0 ⭐</span>
+            </div>
+            <h3 id="question-text" style="font-size: 1.7rem; margin-bottom: 20px;">جاري تحميل الكلمة...</h3>
+            <div class="options-container" id="options-box"></div>
+            <div id="feedback" style="margin-top: 20px; font-size: 1.3rem; font-weight: bold;"></div>
+        </div>
+
+        <div class="slide" id="slide-result">
+            <h2>🎉 مبروك يا قارئ المستقبل العبقري 🎉</h2>
+            <p class="description">لقد أنهيت تحدي اللام الشمسية والقمرية بنجاح باهر ومستوى مشرف في مركز نور والقمر!</p>
+            <div class="result-box" id="final-score"></div>
+            <button class="btn-next" onclick="resetAll()" style="margin-top: 25px;">إعادة التحدي والقراءة من جديد 🔄</button>
+        </div>
+
+    </div>
+
+    <div class="controls" id="nav-controls">
+        <button class="btn-prev" id="btn-prev" onclick="changeSlide(-1)" disabled>السابق ➡️</button>
+        <button class="btn-next" id="btn-next" onclick="changeSlide(1)">التالي ⬅️</button>
+    </div>
+
+    <div class="ad-container">
+        <div id="yandex_rtb_R-A-19325714-1"></div>
+        <script>
+        window.yaContextCb.push(() => {
+            Ya.Context.AdvManager.render({
+                "blockId": "R-A-19325714-1",
+                "renderTo": "yandex_rtb_R-A-19325714-1"
+            })
+        })
+        </script>
+    </div>
+    <script>
+        const questions = [
+            { q: "ما نوع اللام في كلمة (الـتُّـفَّاح) لوجود الشدة بعد اللام؟", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "ما نوع اللام في كلمة (الْـبَـاب) لخلو الحرف بعدها من الشدة؟", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "انظر للشدة in كلمة (الـثَّـوْب)، نوع اللام هنا هو:", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "انظر للسكون فوق اللام في (الْـخِـيَار)، اللام هنا:", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "كلمة (الـصَّـدَقَة) بدأت بلام شمسية لأن حرف الصاد فوقه:", options: ["شَدَّة", "سكون"], answer: "شَدَّة" },
+            { q: "كلمة (الْـمُـعَلِّم) تحتوي على لام قمرية، هل نلفظ اللام فيها؟", options: ["نعم نلفظها بوضوح 👍", "لا، نكتبها ولا نلفظها"], answer: "نعم نلفظها بوضوح 👍" },
+            { q: "في كلمة (الـدِّفَاع)، اللام مكتوبة ولكنها لا تُنطق، إذن هي:", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "ما نوع اللام في كلمة (الْـعَـسَل)؟", options: ["... قمرية لخلوها من الشدة بعد اللام", "... شمسية لوجود الشدة"], answer: "... قمرية لخلوها من الشدة بعد اللام" },
+            { q: "الكلمة التي تحتوي على شَدَّة بعد الـ التعريف هي:", options: ["الـرَّسَّام", "الْجَمَل"], answer: "الـرَّسَّام" },
+            { q: "الكلمة التي تظهر عليها السكون فوق اللام مباشرة هي:", options: ["الْـفَـرَس", "الـسَّـمَك"], answer: "الْـفَـرَس" },
+            { q: "حدد نوع اللام في كلمة (الـنَّـافِذَة):", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "حدد نوع اللام في كلمة (الْـقَـلَم):", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "إذا دخلت الـ التعريف على كلمة (طَبِيب) تصبح (الـطَّـبِيب)، نوع اللام:", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "إذا دخلت الـ التعريف على كلمة (كِتَاب) تصبح (الْـكِـتَاب)، نوع اللام:", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "ما هي حركة الحرف الذي يلي اللام الشمسية دائماً؟", options: ["الـشَّـدَّة ( ّ )", "السكون ( ْ )"], answer: "الـشَّـدَّة ( ّ )" },
+            { q: "ما هي حركة اللام القمرية نفسها التي نقف عليها باللسان؟", options: ["السكون ( ْ )", "الفتحة ( َ )"], answer: "السكون ( ْ )" },
+            { q: "اقرأ الكلمة التالية وحدد نوع اللام: (الـذَّهَب)", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "اقرأ الكلمة التالية وحدد نوع اللام: (الْـهـدْهُد)", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "كلمة (الـلَّـيْل)، هل اللام التي بعد الـ التعريف مشددة؟", options: ["نعم، وهي لام شمسية ☀️", "لا، وهي لام قمرية 🌙"], answer: "نعم، وهي لام شمسية ☀️" },
+            { q: "كلمة (الْـوَطَن)، اللام هنا مظهَّرة ومنطوقة، إذن هي:", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "أي الكلمات التالية تشتمل على لام شمسية؟", options: ["الـظَّـرْف", "الْقَصْر"], answer: "الـظَّـرْف" },
+            { q: "أي الكلمات التالية تشتمل على لام قمرية? ", options: ["الْـغَـزَال", "الـصَّـقْر"], answer: "الْـغَـزَال" },
+            { q: "عند قراءة كلمة (الـسَّـمَاء) هل تنطق حرف اللام؟", options: ["لا، نقفز من الهمزة إلى السين المشددة ❌", "نعم، نلفظ اللام بوضوح"], answer: "لا، نقفز من الهمزة إلى السين المشددة ❌" },
+            { q: "عند قراءة كلمة (الْـيَـد) هل تنطق حرف اللام؟", options: ["نعم، نلفظ اللام ساكنة مظهرة 👍", "لا، نسقط اللام في القراءة"], answer: "نعم، نلفظ اللام ساكنة مظهرة 👍" },
+            { q: "ما نوع اللام في كلمة (الـزَّيْتُون)؟", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "ما نوع اللام في كلمة (الْـجِـبَال)؟", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "كلمة (الـضَّـبَاب) تحتوي على لام شمسية لأن الحرف بعد اللام جاء:", options: ["مشدداً بالفتح", "ساكناً"], answer: "مشدداً بالفتح" },
+            { q: "كلمة (الْـأَرْض) تحتوي على لام قمرية لأن حرف الألف بعدها:", options: ["غير مشدد ومفتوح عادي", "فوقه شَدَّة وقوة"], answer: "غير مشدد ومفتوح عادي" },
+            { q: "اختر نوع اللام الصحيح لكلمة (الـثَّـعْلَب):", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "اختر نوع اللام الصحيح لكلمة (الْـمَـطَر):", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "في السلايد السابق، السر البصري للام الشمسية هو وجود ماذا؟", options: ["الـشَّـدَّة بعد اللام", "السكون فوق اللام"], answer: "الـشَّـدَّة بعد اللام" },
+            { q: "في السلايد السابق، السر البصري للام القمرية هو وجود ماذا؟", options: ["السكون فوق اللام وخلو ما بعدها من الشدة", "الشدة القوية"], answer: "السكون فوق اللام وخلو ما بعدها من الشدة" },
+            { q: "ما نوع اللام في كلمة (الـدُّكَّـان)؟", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "ما نوع اللام في كلمة (الْـخَـوْف) Meso:", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "اقرأ الجملة: (شَرِقَتْ الـشَّـمْسُ). ما نوع لام الكلمة الأخيرة؟", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "اقرأ الجملة: (ظَهَرَ الْـقَـمَرُ). ما نوع لام الكلمة الأخيرة؟", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "ما نوع اللام في كلمة (الـصَّـبْر)؟", options: ["لام شمسية ☀️", "لام قمرية 🌙"], answer: "لام شمسية ☀️" },
+            { q: "ما نوع اللام في كلمة (الْـعِـلْم)؟", options: ["لام قمرية 🌙", "لام شمسية ☀️"], answer: "لام قمرية 🌙" },
+            { q: "الكلمة المكتوبة بشكل صحييح وتظهر سر الشدة الشمسية هي:", options: ["الـطَّـيْر", "الْطَّيْر"], answer: "الـطَّـيْر" },
+            { q: "سؤال فرسان مركز نور والقمر: هل القراءة هي مفتاح العلم والذكاء دائماً؟", options: ["نعم بكل تأكيد ونحن متميزون 🎉", "نعم والقراءة تصنع الأبطال 🌟"], answer: "نعم بكل تأكيد ونحن متميزون 🎉" }
+        ];
+
+        let currentSlide = 1;
+        const totalSlides = 6; 
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isQuizActive = false;
+
+        function changeSlide(direction) {
+            if (isQuizActive && direction === 1) return;
+
+            document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+            currentSlide += direction;
+
+            document.getElementById('btn-prev').disabled = (currentSlide === 1);
+            document.getElementById('btn-next').disabled = (currentSlide === totalSlides);
+
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+        }
+
+        function startQuiz() {
+            isQuizActive = true;
+            document.getElementById('slide-6').classList.remove('active');
+            document.getElementById('nav-controls').style.display = 'none';
+            document.getElementById('slide-quiz').classList.add('active');
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                endQuiz();
+                return;
+            }
+
+            const qData = questions[currentQuestionIndex];
+            document.getElementById('question-number').innerText = `السؤال: ${currentQuestionIndex + 1} / ${questions.length}`;
+            document.getElementById('score-display').innerText = `النقاط: ${score} ⭐`;
+            document.getElementById('question-text').innerHTML = qData.q;
+            document.getElementById('feedback').innerText = "";
+
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = "";
+
+            const shuffledOptions = shuffleArray(qData.options);
+
+            shuffledOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedOption, clickedBtn) {
+            const qData = questions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('.option-btn');
+            
+            allButtons.forEach(b => b.disabled = true);
+
+            if (selectedOption === qData.answer || currentQuestionIndex === 39) {
+                score += 10;
+                clickedBtn.style.backgroundColor = "#e8f5e9";
+                clickedBtn.style.borderColor = "#4caf50";
+                document.getElementById('feedback').innerHTML = "🟢 رائع! إجابة بصرية صحيحة وقراءة متقنة 🎉";
+            } else {
+                clickedBtn.style.backgroundColor = "#ffebee";
+                clickedBtn.style.borderColor = "#f44336";
+                document.getElementById('feedback').innerHTML = `🔴 انتبه للشدة يا بطل! الإجابة الصحيحة هي: ${qData.answer} ✨`;
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1600);
+        }
+
+        function endQuiz() {
+            document.getElementById('slide-quiz').classList.remove('active');
+            document.getElementById('slide-result').classList.add('active');
+            const finalScoreBox = document.getElementById('final-score');
+            
+            let evaluation = "";
+            if(score >= 360) evaluation = "🏆 عبقري مذهل! أنت الآن ملك الـ التعريف وبطل القراءة السريعة!";
+            else if(score >= 220) evaluation = "🌟 متميز جداً وقارئ لبيب يلاحظ الحركات بذكاء!";
+            else evaluation = "👍 بارك الله فيك، أعد التجربة لتصطاد كل الشدات والسكون وتصبح أقوى!";
+
+            finalScoreBox.innerHTML = `مجموع نقاطك المحصودة: <span style="color:var(--primary-color); font-size:2.5rem;">${score}</span> من 400 نقطة<br><br>${evaluation}`;
+        }
+
+        function resetAll() {
+            isQuizActive = false;
+            document.getElementById('slide-result').classList.remove('active');
+            currentSlide = 1;
+            document.getElementById('slide-1').classList.add('active');
+            document.getElementById('nav-controls').style.display = 'flex';
+            document.getElementById('btn-prev').disabled = true;
+            document.getElementById('btn-next').disabled = false;
+        }
+    </script>
+</body>
+</html>
 
